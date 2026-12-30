@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+工作台/__pycache__/
+
+# 工作台运行时噪音（状态会随使用变，可本地重建）
+agent/影分身_当前任务.md
+agent/语音原文.txt
+agent/收件箱.json
+agent/影分身状态.json
+result.json
+**/result.json
+
+# 可选：若不想把进行中的排队项带上换机，可忽略收件箱；需要留档则删掉上一行对 收件箱 的忽略

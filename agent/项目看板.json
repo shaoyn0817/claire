@@ -1,0 +1,130 @@
+{
+  "updated": "2026-12-30",
+  "pipeline": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7"
+  ],
+  "projects": [
+    {
+      "id": "holly",
+      "name": "Holly对讲机罩",
+      "chat_title": "3d-phone",
+      "session_id": "86c048f3-c034-4bbe-9b9e-17bdc58cad45",
+      "folder": "项目/Holly对讲机罩",
+      "priority": 1,
+      "step": "S7",
+      "step_label": "总结上传",
+      "status": "不能上架：原作 Standard Digital File License 禁止二次创作；正式 3MF 只剩盘2；无打印实拍",
+      "waiting_on": "user",
+      "user_next": "若原作者书面允许改编发布，把许可发来；否则这件不能上 MakerWorld",
+      "agent_next": "有许可后再补全 3MF、收实拍，再走上传",
+      "previews": {
+        "S1": [],
+        "S2": [
+          "项目/Holly对讲机罩/参考照片/e2b15494cab8a918fb55a5623ef2e04c.jpg"
+        ],
+        "S5": [
+          "项目/Holly对讲机罩/00_打印说明.md"
+        ]
+      },
+      "clone_session_id": "872db7eb-48a0-495f-9b23-42bf2c8d21d5"
+    },
+    {
+      "id": "xingxing",
+      "name": "星星人",
+      "chat_title": "3d-Star person 3D model",
+      "session_id": "a56e9e65-457f-41e4-b626-b399c0ce3e4d",
+      "folder": "项目/星星人",
+      "priority": 2,
+      "step": "S2",
+      "step_label": "方案确认",
+      "status": "分件草案待点头",
+      "waiting_on": "user",
+      "user_next": "确认示意图与分件列表",
+      "agent_next": "确认后建模并导出 3MF",
+      "previews": {
+        "S2": [
+          "项目/星星人/确认示意图.jpg"
+        ]
+      }
+    },
+    {
+      "id": "circle",
+      "name": "circle",
+      "chat_title": "3d-Circle mirror cabinet renderings",
+      "session_id": "8baf9168-bd78-4caf-ad68-1439e05e40e3",
+      "folder": "项目/circle",
+      "priority": 3,
+      "step": "S3",
+      "step_label": "建模分件",
+      "status": "已选全铺 B 圈纹；试色片已出",
+      "waiting_on": "user",
+      "user_next": "确认逐块尺寸与圈径是否开打",
+      "agent_next": "按尺寸核对建模门面片，分色分盘",
+      "previews": {
+        "S2": [
+          "项目/circle/参考照片/效果图_vB_整面深蓝圈纹.jpg"
+        ],
+        "S3": [
+          "项目/circle/参考照片/效果图_整门_圈径7cm_方格.jpg",
+          "项目/circle/参考照片/效果图_整门_圈径5cm_方格.jpg"
+        ]
+      }
+    },
+    {
+      "id": "cheese_remote",
+      "name": "奶酪遥控仓",
+      "chat_title": "3D-Cheese remote storage box",
+      "session_id": "09a49a5e-6254-4ba9-8fa9-818ee13c4ec6",
+      "folder": "项目/奶酪遥控仓",
+      "priority": 4,
+      "step": "S7",
+      "step_label": "总结上传",
+      "status": "已打印确认；MakerWorld 文案已备，等至少 3 张实拍后由用户点发布",
+      "waiting_on": "user",
+      "user_next": "发 3 张打印实拍：正面孔纹、开口或侧面、贴在纸巾盒上",
+      "agent_next": "收到实拍后换封面，打开 Studio 发布页，用户本人点发布",
+      "previews": {
+        "S3": [
+          "项目/奶酪遥控仓/参考照片/建模_轴测.png",
+          "项目/奶酪遥控仓/参考照片/建模_正面.png"
+        ],
+        "S7": [
+          "项目/奶酪遥控仓/MakerWorld发布/封面_4x3_几何示意_待实拍替换.jpg",
+          "项目/奶酪遥控仓/参考照片/发布封面_示意_待实拍替换.jpg"
+        ]
+      },
+      "clone_session_id": "2811e65e-fb7e-48aa-987d-3757cb4bc251"
+    },
+    {
+      "id": "水仙托盘",
+      "name": "水仙托盘",
+      "folder": "项目/水仙托盘",
+      "priority": 5,
+      "step": "S2",
+      "step_label": "方案确认",
+      "status": "浅盘方案已重交：总高约 36 mm，水盖球底；底 2.8 mm 封闭实层防漏；等确认",
+      "waiting_on": "user",
+      "user_next": "看示意图，确认高度和盘底做法",
+      "agent_next": "确认后建模，确认前不出打印文件",
+      "clone_session_id": "4642f061-7065-4d29-bc75-955d7af9291c",
+      "previews": {
+        "S1": [
+          "项目/水仙托盘/参考照片/参考_尺寸示意.jpg",
+          "项目/水仙托盘/参考照片/参考_主图_磨砂俯视.jpg",
+          "项目/水仙托盘/参考照片/参考_透明与磨砂对照.jpg",
+          "项目/水仙托盘/参考照片/参考_叠放侧视.jpg"
+        ],
+        "S2": [
+          "项目/水仙托盘/方案_和原作差异.jpg",
+          "项目/水仙托盘/确认示意图.jpg"
+        ]
+      }
+    }
+  ]
+}

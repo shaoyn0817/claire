@@ -1,0 +1,20 @@
+{
+  "project_id": "holly",
+  "messages": [
+    {
+      "role": "user",
+      "text": "这个项目可以上传了一整理下",
+      "at": "2026-12-25T13:23:41Z",
+      "inbox_id": "5d0846dd"
+    },
+    {
+      "role": "assistant",
+      "text": "这件 Holly 对讲机罩现在不能上传到 MakerWorld。\n\n它是改编件，立面、窗、门、檐口、楼梯和栏杆都来自原作。原作是 miyabi（白祇重工的米亚布）的《【Breakfast at Tiffanys】Townhouse Jewelry Box》：https://makerworld.com/zh/models/3686874-breakfast-at-tiffanys-townhouse-jewelry-box 。许可是 Standard Digital File License，禁止发布二次创作。平台也不允许把改编件标成原创。没有原作者书面允许，我不会整理上架文案，也不会打开上传页。\n\n另外还有两处没齐：正式工程 `打印文件\\Holly对讲机罩_H2S.3mf` 现在只剩盘 2 的楼梯底座和小灯，盘 1、盘 3、盘 4 是空的；项目里也还没有这件罩子的打印实拍。\n\n你如果拿到了原作者允许改编发布的书面许可，把许可发过来。刚才那次全盘搜索被停掉了，不影响结论。对照预览里仍有全套零件，正式打印文件目前只剩盘 2。\n\n这件 Holly 对讲机罩还是不能上 MakerWorld：原作许可禁止二次创作发布。你如果拿到了原作者书面允许，把许可发过来。",
+      "at": "2026-12-25T13:34:12Z",
+      "inbox_id": "5d0846dd",
+      "ok": true,
+      "images": []
+    }
+  ],
+  "updated": "2026-12-25T13:34:12Z"
+}

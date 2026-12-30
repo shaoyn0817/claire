@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Claire 打印工作台</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --ink: #1d2430;
+      --muted: #667085;
+      --line: #e4d8c8;
+      --side: #1d2430;
+      --side-text: #f4efe6;
+      --card: #fffdf9;
+      --accent: #d4622a;
+      --accent-soft: #f8e4d6;
+      --ok: #2f7d57;
+      --wait: #3d5a80;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--ink); }
+    .app { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+    aside { background: var(--side); color: var(--side-text); display: flex; flex-direction: column; }
+    .brand { padding: 1.1rem 1rem 0.9rem; }
+    .brand h1 { margin: 0; font-size: 1.15rem; }
+    .brand p, .server-hint { margin: 0.4rem 0 0; font-size: 0.78rem; color: #c9c1b4; line-height: 1.45; }
+    .proj-list { list-style: none; margin: 0; padding: 0.4rem 0; flex: 1; overflow-y: auto; }
+    .proj-list li button {
+      width: 100%; text-align: left; border: none; background: transparent; color: inherit;
+      padding: 0.7rem 1rem; cursor: pointer; font-size: 0.92rem; border-left: 3px solid transparent;
+    }
+    .proj-list li button:hover { background: rgba(255,255,255,0.06); }
+    .proj-list li button.active { background: rgba(212,98,42,0.22); border-left-color: var(--accent); font-weight: 650; }
+    .proj-list li button .step { display: block; font-size: 0.72rem; color: #c9c1b4; font-weight: 400; margin-top: 0.18rem; }
+    .side-actions { padding: 0.85rem 1rem 1rem; }
+    .side-actions button {
+      width: 100%; padding: 0.55rem; border-radius: 10px; border: 1px solid #3a4554;
+      background: transparent; color: var(--side-text); cursor: pointer;
+    }
+    main { padding: 1.1rem 1.25rem 2rem; overflow-y: auto; }
+    .head { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-end; }
+    .head h2 { margin: 0; font-size: 1.45rem; }
+    .head .status { color: var(--muted); font-size: 0.88rem; margin: 0.25rem 0 0; }
+    .badge { background: var(--accent); color: white; border-radius: 999px; padding: 0.28rem 0.7rem; font-size: 0.78rem; white-space: nowrap; }
+    .steps { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.9rem 0 1rem; }
+    .pill { font-size: 0.72rem; padding: 0.22rem 0.5rem; border-radius: 999px; background: #efe6d8; color: var(--muted); }
+    .pill.done { background: #dceadf; color: var(--ok); }
+    .pill.current { background: var(--accent); color: white; }
+    .review { display: grid; grid-template-columns: minmax(280px, 1.3fr) minmax(260px, 0.9fr); gap: 1rem; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 0.9rem; }
+    .panel h3 { margin: 0 0 0.55rem; font-size: 0.95rem; }
+    .stage {
+      min-height: 340px; background: #161b22; border-radius: 12px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; cursor: zoom-in;
+    }
+    .stage img { max-width: 100%; max-height: 52vh; object-fit: contain; display: block; }
+    .stage .empty, .hint { color: var(--muted); }
+    .stage .empty { color: #d5dbe3; }
+    .caption { margin: 0.5rem 0; font-size: 0.78rem; color: var(--muted); }
+    .film { display: flex; gap: 0.4rem; overflow-x: auto; }
+    .film button { flex: 0 0 68px; height: 68px; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: #fff; cursor: pointer; }
+    .film button.active { border-color: var(--accent); }
+    .film img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .latest { white-space: pre-wrap; font-size: 0.95rem; line-height: 1.55; min-height: 8rem; }
+    .need { margin-top: 0.8rem; display: grid; gap: 0.5rem; }
+    .need div { border-radius: 10px; padding: 0.65rem 0.75rem; font-size: 0.84rem; }
+    .need .wait { background: #eef3f8; color: var(--wait); }
+    .need .next { background: var(--accent-soft); }
+    .compose { margin-top: 1rem; }
+    .compose textarea {
+      width: 100%; min-height: 84px; resize: vertical; border: 1px solid var(--line);
+      border-radius: 10px; padding: 0.65rem; font: inherit; background: #fff;
+    }
+    .compose .actions { display: flex; gap: 0.6rem; align-items: center; margin-top: 0.6rem; }
+    .compose button { background: var(--accent); color: white; border: none; border-radius: 10px; padding: 0.5rem 1rem; cursor: pointer; }
+    .compose button:disabled { opacity: 0.55; }
+    .compose button.voice { background: #1d2430; }
+    .compose button.voice.on { background: #b42318; }
+    .history { margin-top: 1rem; }
+    .thread { display: flex; flex-direction: column; gap: 0.55rem; max-height: 28vh; overflow-y: auto; }
+    .bubble { border-radius: 10px; padding: 0.65rem 0.75rem; font-size: 0.86rem; white-space: pre-wrap; }
+    .bubble.user { background: #eef3f8; }
+    .bubble.assistant { background: #f8efe6; }
+    .bubble .who { display: block; font-size: 0.7rem; color: var(--muted); margin-bottom: 0.2rem; }
+    .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.84); z-index: 20; align-items: center; justify-content: center; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 92vh; object-fit: contain; }
+    @media (max-width: 980px) {
+      .app, .review { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand">
+        <h1>Claire 工作台</h1>
+        <p>先看图，再看回复，最后提交。处理在后台完成。</p>
+      </div>
+      <ul class="proj-list" id="proj-list"></ul>
+      <div class="side-actions">
+        <button type="button" id="btn-new">新建项目</button>
+        <p class="server-hint" id="server-hint"></p>
+      </div>
+    </aside>
+    <main id="main"></main>
+  </div>
+  <div class="lightbox" id="lightbox"><img alt="" id="lightbox-img" /></div>
+  <script>
+    const STEP_NAMES = {
+      S1: "收输入", S2: "方案确认", S3: "建模分件", S4: "出文件",
+      S5: "交给上机", S6: "重打/改参", S7: "总结上传"
+    };
+    const API = (location.protocol === "http:" && location.hostname === "127.0.0.1") ? "" : null;
+    let board = { pipeline: [], projects: [] };
+    let activeId = null;
+    let pollTimer = null;
+    let gallery = [];
+    let galleryIndex = 0;
+
+    function fileUrl(rel) { return "/api/file?path=" + encodeURIComponent(String(rel).replace(/\\/g, "/")); }
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
+    }
+    function latestAssistant(messages) {
+      const list = messages || [];
+      for (let i = list.length - 1; i >= 0; i--) if (list[i].role === "assistant") return list[i];
+      return null;
+    }
+    function renderThread(messages) {
+      if (!messages || !messages.length) return '<p class="hint">还没有历史记录。</p>';
+      return '<div class="thread">' + messages.map(m => {
+        const who = m.role === "user" ? "你" : "回复";
+        return '<div class="bubble ' + (m.role === "user" ? "user" : "assistant") + '"><span class="who">' + who + '</span>' + escapeHtml(m.text) + '</div>';
+      }).join("") + '</div>';
+    }
+    function showGalleryImage(index) {
+      const stage = document.getElementById("stage");
+      if (!stage) return;
+      if (!gallery.length) {
+        stage.innerHTML = '<div class="empty">这一步还没有图</div>';
+        document.getElementById("caption").textContent = "";
+        document.getElementById("film").innerHTML = "";
+        return;
+      }
+      galleryIndex = (index + gallery.length) % gallery.length;
+      const rel = gallery[galleryIndex];
+      stage.innerHTML = '<img src="' + fileUrl(rel) + '" alt="" />';
+      document.getElementById("caption").textContent = (galleryIndex + 1) + " / " + gallery.length + " · " + rel.split("/").pop();
+      document.getElementById("film").innerHTML = gallery.map((p, i) =>
+        '<button type="button" class="' + (i === galleryIndex ? "active" : "") + '" data-i="' + i + '"><img src="' + fileUrl(p) + '" alt="" /></button>'
+      ).join("");
+      document.querySelectorAll("#film button").forEach(btn => btn.onclick = () => showGalleryImage(Number(btn.dataset.i)));
+    }
+
+    async function renderProject(p) {
+      let bundle = { thread: { messages: [] }, media: { current: [], images: [] } };
+      if (API !== null) {
+        try { bundle = await (await fetch("/api/project?project_id=" + encodeURIComponent(p.id))).json(); }
+        catch (e) {}
+      }
+      if (bundle.project) p = bundle.project;
+      const last = latestAssistant(bundle.thread.messages);
+      gallery = (last && last.images && last.images.length) ? last.images : ((bundle.media.current && bundle.media.current.length) ? bundle.media.current : (bundle.media.images || []));
+      const idx = board.pipeline.indexOf(p.step);
+      const pills = board.pipeline.map((sid, i) => {
+        let cls = "pill";
+        if (i < idx) cls += " done";
+        if (sid === p.step) cls += " current";
+        return '<span class="' + cls + '">' + (STEP_NAMES[sid] || sid) + "</span>";
+      }).join("");
+
+      document.getElementById("main").innerHTML =
+        '<div class="head"><div><h2>' + escapeHtml(p.name) + '</h2><p class="status">' + escapeHtml(p.status || "") + '</p></div>' +
+        '<span class="badge">' + escapeHtml(p.step_label || STEP_NAMES[p.step] || p.step) + '</span></div>' +
+        '<div class="steps">' + pills + '</div>' +
+        '<section class="review">' +
+          '<div class="panel"><h3>先看图</h3><div class="stage" id="stage"></div><p class="caption" id="caption"></p><div class="film" id="film"></div></div>' +
+          '<div class="panel"><h3>再看回复</h3><div class="latest" id="latest">' + escapeHtml(last ? last.text : "还没有回复。看完图后，在下面提交你的意见。") + '</div>' +
+            '<div class="need"><div class="wait"><strong>现在等你：</strong>' + escapeHtml(p.user_next || "—") + '</div>' +
+            '<div class="next"><strong>你确认后：</strong>' + escapeHtml(p.agent_next || "—") + '</div></div></div>' +
+        '</section>' +
+        '<section class="panel compose"><h3>最后提交</h3>' +
+          '<textarea id="msg" placeholder="例如：可以，用这个版本 / 长 220 宽 140 高 35，要盛水"></textarea>' +
+          '<div class="actions"><button type="button" class="voice" id="btn-voice">语音输入</button><button type="button" id="btn-send">提交</button><span class="hint" id="toast"></span></div>' +
+        '</section>' +
+        '<section class="panel history"><h3>历史记录</h3><div id="thread">' + renderThread(bundle.thread.messages) + '</div></section>';
+
+      document.getElementById("stage").onclick = () => {
+        if (!gallery.length) return;
+        document.getElementById("lightbox-img").src = fileUrl(gallery[galleryIndex]);
+        document.getElementById("lightbox").classList.add("open");
+      };
+      document.getElementById("btn-send").onclick = () => sendInbox(p);
+      document.getElementById("btn-voice").onclick = () => toggleVoice();
+      showGalleryImage(0);
+    }
+
+    let voiceRec = null;
+    function toggleVoice() {
+      const btn = document.getElementById("btn-voice");
+      const toast = document.getElementById("toast");
+      const box = document.getElementById("msg");
+      const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!Speech) {
+        toast.textContent = "这个浏览器不支持语音输入，请用 Edge 或 Chrome 打开工作台。";
+        return;
+      }
+      if (voiceRec) {
+        voiceRec.stop();
+        return;
+      }
+      const rec = new Speech();
+      rec.lang = "zh-CN";
+      rec.interimResults = true;
+      rec.continuous = true;
+      const base = box.value;
+      rec.onresult = (event) => {
+        let text = "";
+        for (let i = 0; i < event.results.length; i++) text += event.results[i][0].transcript;
+        box.value = (base ? base + " " : "") + text;
+      };
+      rec.onerror = () => {
+        toast.textContent = "语音输入失败，请检查麦克风权限。";
+        btn.classList.remove("on");
+        btn.textContent = "语音输入";
+        voiceRec = null;
+      };
+      rec.onend = () => {
+        btn.classList.remove("on");
+        btn.textContent = "语音输入";
+        voiceRec = null;
+        cleanVoice();
+      };
+      voiceRec = rec;
+      btn.classList.add("on");
+      btn.textContent = "停止";
+      toast.textContent = "正在听，说完再点停止。";
+      rec.start();
+    }
+
+    async function cleanVoice() {
+      const box = document.getElementById("msg");
+      const toast = document.getElementById("toast");
+      const raw = (box && box.value || "").trim();
+      if (!raw) return;
+      toast.textContent = "正在整理刚才的话…";
+      try {
+        const res = await fetch("/api/voice-clean", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: raw })
+        });
+        const data = await res.json();
+        if (data.ok && data.text) {
+          box.value = data.text;
+          toast.textContent = "已整理成句子，可以改完再提交。";
+        } else {
+          toast.textContent = "整理没做成，先保留听到的原文。";
+        }
+      } catch (e) {
+        toast.textContent = "整理没做成，先保留听到的原文。";
+      }
+    }
+
+    async function sendInbox(p) {
+      const text = document.getElementById("msg").value;
+      const toast = document.getElementById("toast");
+      const btn = document.getElementById("btn-send");
+      if (!text.trim()) { toast.textContent = "请先输入内容"; return; }
+      btn.disabled = true;
+      try {
+        const res = await fetch("/api/inbox", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ project_id: p.id, project_name: p.name, message: text.trim() })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          toast.textContent = "已提交，正在处理…";
+          document.getElementById("msg").value = "";
+          startPoll(p.id);
+        } else toast.textContent = "提交失败";
+      } catch (e) { toast.textContent = "无法连接本地服务"; }
+      finally { btn.disabled = false; }
+    }
+
+    function startPoll(projectId) {
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(async () => {
+        try {
+          const worker = await (await fetch("/api/worker")).json();
+          const bundle = await (await fetch("/api/project?project_id=" + encodeURIComponent(projectId))).json();
+          const toast = document.getElementById("toast");
+          const mine = (worker.running || []).find(x => x.project_id === projectId);
+          if (mine) {
+            if (toast) toast.textContent = "正在处理「" + (mine.project_name || "") + "」…";
+            return;
+          }
+          const last = latestAssistant(bundle.thread.messages);
+          if (last) {
+            await loadBoard(false);
+            const p = board.projects.find(x => x.id === projectId) || bundle.project;
+            if (p) await renderProject(p);
+            clearInterval(pollTimer);
+            pollTimer = null;
+          }
+        } catch (e) {}
+      }, 2000);
+    }
+
+    function selectProject(id) {
+      activeId = id;
+      document.querySelectorAll(".proj-list button").forEach(b => b.classList.toggle("active", b.dataset.id === id));
+      const p = board.projects.find(x => x.id === id);
+      if (p) renderProject(p);
+    }
+
+    function renderSidebar(openActive) {
+      const ul = document.getElementById("proj-list");
+      ul.innerHTML = "";
+      [...board.projects].sort((a, b) => (a.priority || 99) - (b.priority || 99)).forEach(p => {
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.dataset.id = p.id;
+        const running = (window._worker && window._worker.running) || [];
+        const queued = (window._worker && window._worker.queued) || [];
+        let mark = p.step_label || STEP_NAMES[p.step] || p.step;
+        if (running.some(x => x.project_id === p.id || x.project_name === p.name)) mark = "处理中 · " + mark;
+        else if (queued.some(x => x.project_id === p.id || x.project_name === p.name)) mark = "排队中 · " + mark;
+        btn.innerHTML = escapeHtml(p.name) + '<span class="step">' + escapeHtml(mark) + '</span>';
+        if (p.id === activeId) btn.classList.add("active");
+        btn.onclick = () => selectProject(p.id);
+        li.appendChild(btn);
+        ul.appendChild(li);
+      });
+      if (openActive) {
+        if (!activeId && board.projects.length) selectProject(board.projects[0].id);
+        else if (activeId) selectProject(activeId);
+      }
+    }
+
+    async function loadBoard(openActive) {
+      const hint = document.getElementById("server-hint");
+      try {
+        board = await (await fetch("/api/board")).json();
+        window._worker = await (await fetch("/api/worker")).json();
+        hint.textContent = "已接通";
+      } catch (e) {
+        hint.textContent = "请用桌面 Claire工作台 打开";
+        board = { pipeline: [], projects: [] };
+      }
+      if (!board.pipeline || !board.pipeline.length) board.pipeline = ["S1","S2","S3","S4","S5","S6","S7"];
+      renderSidebar(!!openActive);
+    }
+
+    document.getElementById("lightbox").onclick = () => document.getElementById("lightbox").classList.remove("open");
+    document.getElementById("btn-new").onclick = () => {
+      const name = prompt("新项目名称：", "");
+      if (!name) return;
+      const msg = prompt("第一句话：", "");
+      if (msg === null) return;
+      fetch("/api/inbox", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ project_id: "new", project_name: name, message: msg || "新建项目" })
+      }).then(r => r.json()).then(async d => {
+        if (!d.ok) return;
+        for (let i = 0; i < 20; i++) {
+          await new Promise(r => setTimeout(r, 500));
+          await loadBoard(false);
+          const created = board.projects.find(p => p.name === name);
+          if (created) { activeId = created.id; selectProject(created.id); startPoll(created.id); return; }
+        }
+      });
+    };
+    setInterval(async () => {
+      try {
+        board = await (await fetch("/api/board")).json();
+        window._worker = await (await fetch("/api/worker")).json();
+        renderSidebar(false);
+      } catch (e) {}
+    }, 4000);
+    loadBoard(true);
+  </script>
+</body>
+</html>
