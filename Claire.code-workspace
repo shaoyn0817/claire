@@ -1,13 +1,4 @@
 {
-  "folders": [
-    {
-      "name": "Claire",
-      "path": "."
-    }
-  ],
-  "settings": {
-    "files.exclude": {
-      "**/__pycache__": true
-    }
-  }
+  "folders": [{ "name": "Claire", "path": "." }],
+  "settings": { "files.exclude": { "**/__pycache__": true } }
 }

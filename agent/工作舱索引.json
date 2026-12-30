@@ -1,25 +1,17 @@
 {
   "updated": "2026-12-30",
-  "parent": "3D打印",
-  "workspace_file": "3D打印.code-workspace",
+  "cursor_project": "3D打印",
+  "github": "https://github.com/shaoyn0817/claire",
   "workbench": "工作台/启动工作台.ps1",
-  "note": "主舱 session_id 对应 Cursor 左侧聊天标题；影分身 clone_session_id 仅工作台后台，换机后可重建。对话全文见 agent/对话归档/",
+  "note": "主舱 chat_title / session_id 为历史对照；换机后在新电脑开新对话即可，正文以确认记录为准。",
   "projects": [
     {
       "id": "holly",
       "name": "Holly对讲机罩",
       "folder": "项目/Holly对讲机罩",
       "entry": "项目/Holly对讲机罩/00_项目入口.md",
-      "step": "S7",
-      "main_bay": {
-        "chat_title": "3d-phone",
-        "session_id": "86c048f3-c034-4bbe-9b9e-17bdc58cad45",
-        "archive": "agent/对话归档/holly/主舱_3d-phone.md"
-      },
-      "shadow_bay": {
-        "session_id": "872db7eb-48a0-495f-9b23-42bf2c8d21d5",
-        "archive": "agent/对话归档/holly/影分身.md"
-      },
+      "main_bay": { "chat_title": "3d-phone", "session_id": "86c048f3-c034-4bbe-9b9e-17bdc58cad45" },
+      "shadow_bay": { "session_id": "872db7eb-48a0-495f-9b23-42bf2c8d21d5" },
       "workbench_thread": "agent/项目对话/holly.json"
     },
     {
@@ -27,14 +19,7 @@
       "name": "星星人",
       "folder": "项目/星星人",
       "entry": "项目/星星人/00_项目入口.md",
-      "step": "S2",
-      "main_bay": {
-        "chat_title": "3d-Star person 3D model",
-        "session_id": "a56e9e65-457f-41e4-b626-b399c0ce3e4d",
-        "archive": "agent/对话归档/xingxing/主舱_3d-Star-person.md",
-        "archive_note": "本机未导出 jsonl 时以确认记录与工作台为准"
-      },
-      "shadow_bay": null,
+      "main_bay": { "chat_title": "3d-Star person 3D model", "session_id": "a56e9e65-457f-41e4-b626-b399c0ce3e4d" },
       "workbench_thread": "agent/项目对话/xingxing.json"
     },
     {
@@ -42,13 +27,7 @@
       "name": "circle",
       "folder": "项目/circle",
       "entry": "项目/circle/00_项目入口.md",
-      "step": "S3",
-      "main_bay": {
-        "chat_title": "3d-Circle mirror cabinet renderings",
-        "session_id": "8baf9168-bd78-4caf-ad68-1439e05e40e3",
-        "archive": "agent/对话归档/circle/主舱_3d-Circle.md"
-      },
-      "shadow_bay": null,
+      "main_bay": { "chat_title": "3d-Circle mirror cabinet renderings", "session_id": "8baf9168-bd78-4caf-ad68-1439e05e40e3" },
       "workbench_thread": "agent/项目对话/circle.json"
     },
     {
@@ -56,16 +35,8 @@
       "name": "奶酪遥控仓",
       "folder": "项目/奶酪遥控仓",
       "entry": "项目/奶酪遥控仓/00_项目入口.md",
-      "step": "S7",
-      "main_bay": {
-        "chat_title": "3D-Cheese remote storage box",
-        "session_id": "09a49a5e-6254-4ba9-8fa9-818ee13c4ec6",
-        "archive": "agent/对话归档/cheese_remote/主舱_3D-Cheese.md"
-      },
-      "shadow_bay": {
-        "session_id": "2811e65e-fb7e-48aa-987d-3757cb4bc251",
-        "archive": "agent/对话归档/cheese_remote/影分身.md"
-      },
+      "main_bay": { "chat_title": "3D-Cheese remote storage box", "session_id": "09a49a5e-6254-4ba9-8fa9-818ee13c4ec6" },
+      "shadow_bay": { "session_id": "2811e65e-fb7e-48aa-987d-3757cb4bc251" },
       "workbench_thread": "agent/项目对话/cheese_remote.json"
     },
     {
@@ -73,27 +44,8 @@
       "name": "水仙托盘",
       "folder": "项目/水仙托盘",
       "entry": "项目/水仙托盘/00_项目入口.md",
-      "step": "S2",
-      "main_bay": null,
-      "shadow_bay": {
-        "session_id": "4642f061-7065-4d29-bc75-955d7af9291c",
-        "archive": "agent/对话归档/水仙托盘/影分身.md",
-        "note": "仅工作台创建；主舱在总控或后续绑定"
-      },
+      "shadow_bay": { "session_id": "4642f061-7065-4d29-bc75-955d7af9291c" },
       "workbench_thread": "agent/项目对话/水仙托盘.json"
-    }
-  ],
-  "platform_bays": [
-    {
-      "name": "Claire 总控（工作台 / 迁移）",
-      "chat_titles": ["Claire 打印工作台", "3d-phone"],
-      "session_ids": [
-        "86c048f3-c034-4bbe-9b9e-17bdc58cad45",
-        "1d235ef0-191a-4c19-91da-bc2c07b008bc",
-        "f3a38c59-dace-421b-bb00-9f6558e33074"
-      ],
-      "archive": "agent/对话归档/_平台/Claire总控与工作台改造.md",
-      "files": ["agent/统一入口.md", "agent/换机与同步.md", "3D打印/README.md"]
     }
   ]
 }

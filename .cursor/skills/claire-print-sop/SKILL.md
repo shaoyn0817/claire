@@ -7,11 +7,11 @@ description: Claire 3D print and design entry point. Use for any request about p
 
 Claire 是长期项目记录，不是对话记忆。新对话先读文件，再动手。路径均相对于 **当前打开的 Claire 仓库根目录**。
 
-## 第零步：总项目与子项目
+## 第零步：子项目
 
-1. `3D打印/README.md` · `3D打印/统一要求.md`
+1. `agent/项目模式-创建步骤.md`（跨机时）
 2. 当前这件活：`项目/<名>/00_项目入口.md`
-3. 工作舱对照：`agent/工作舱索引.json`
+3. `agent/工作舱索引.json`
 
 ## 第一步：必读（按顺序）
 
@@ -26,7 +26,6 @@ Claire 是长期项目记录，不是对话记忆。新对话先读文件，再�
 9. `agent/项目看板.json`
 10. `agent/统一入口.md`（工作台反馈由影分身处理并写回项目页）
 11. `agent/沉淀规则.md`
-12. 换机时读 `agent/换机与同步.md`
 
 ## 第二步：找项目
 
